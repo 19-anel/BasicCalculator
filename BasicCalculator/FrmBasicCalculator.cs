@@ -32,8 +32,8 @@ namespace BasicCalculator
                 float result = 0;
 
                 string operation = cbOperation.SelectedItem?.ToString();
-               
-                if(string.IsNullOrEmpty(operation))
+
+                if (string.IsNullOrEmpty(operation))
                 {
                     MessageBox.Show("Please select an operation.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -50,17 +50,19 @@ namespace BasicCalculator
                     case "*":
                         result = BasicComputation.Multiply(num1, num2);
                         break;
-                     case "/":
+                    case "/":
                         result = BasicComputation.Divide(num1, num2);
                         break;
                 }
-                   rtxtBoxResult.Text = "Total: " + result.ToString();
+                rtxtBoxResult.Text = "Total: " + result.ToString();
 
-            } catch (FormatException)
+            }
+            catch (FormatException)
             {
                 MessageBox.Show("Please enter valid numbers.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
-            } catch (DivideByZeroException ex)
+            }
+            catch (DivideByZeroException ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }

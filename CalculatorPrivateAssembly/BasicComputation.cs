@@ -18,6 +18,6 @@ namespace CalculatorPrivateAssembly
                 throw new DivideByZeroException("Cannot be divide by zero");
             return a / b;
         }
-        
+
     }
 }
